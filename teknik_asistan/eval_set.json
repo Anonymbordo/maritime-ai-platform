@@ -1,0 +1,17 @@
+[
+  {"q": "Motor yağ basıncı alarmı E-104 ne demek, ne yapmalıyım?", "doc": "01_alarm_kodlari.md", "section": "E-104"},
+  {"q": "Soğutma suyu sıcaklığı yüksek alarmında hangi impeller parçası lazım?", "doc": "01_alarm_kodlari.md", "section": "E-101"},
+  {"q": "Waterjet hidrolik yağı hangi tip?", "doc": "01_alarm_kodlari.md", "section": "E-210"},
+  {"q": "Akü gerilimi düşük uyarısı geldi, alternatör kaç volt vermeli?", "doc": "01_alarm_kodlari.md", "section": "E-412"},
+  {"q": "Makine dairesine su giriyor, sintine alarmı çaldı", "doc": "01_alarm_kodlari.md", "section": "E-305"},
+  {"q": "Motor yağı kaç saatte bir değişir ve kaç litre?", "doc": "02_bakim_prosedurleri.md", "section": "BP-01"},
+  {"q": "Yakıt filtresi değişiminden sonra ne yapılmalı?", "doc": "02_bakim_prosedurleri.md", "section": "BP-02"},
+  {"q": "Anot ne zaman değiştirilir?", "doc": "02_bakim_prosedurleri.md", "section": "BP-04"},
+  {"q": "EPIRB kontrolü hangi sıklıkta yapılır?", "doc": "02_bakim_prosedurleri.md", "section": "BP-05"},
+  {"q": "Yağ basınç sensörünün teslim süresi ne kadar?", "doc": "03_parca_listesi.md", "section": "Sipariş"},
+  {"q": "Kaç tane çinko anot stokta tutmalıyız?", "doc": "03_parca_listesi.md", "section": "Parça"},
+  {"q": "How do I recover a person who fell overboard?", "doc": "04_operator_manual_en.md", "section": "Man overboard"},
+  {"q": "What is the maximum towing load?", "doc": "04_operator_manual_en.md", "section": "Towing"},
+  {"q": "Engine cold start steps?", "doc": "04_operator_manual_en.md", "section": "Cold start"},
+  {"q": "Denize adam düştü prosedürü nedir?", "doc": "04_operator_manual_en.md", "section": "Man overboard"}
+]

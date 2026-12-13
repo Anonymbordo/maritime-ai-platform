@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+data/
+runs/
+outputs/
+*.pt
+bakim_tahmini/artifacts/
+teknik_asistan/index/

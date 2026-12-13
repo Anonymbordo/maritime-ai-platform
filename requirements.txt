@@ -1,0 +1,21 @@
+# ortak
+numpy
+pandas
+scikit-learn
+joblib
+pyyaml
+# sar_goz
+ultralytics>=8.3
+sahi
+opencv-python-headless
+# teknik_asistan
+rank-bm25
+sentence-transformers
+fastapi
+uvicorn
+requests
+# bakim_tahmini
+lightgbm
+# panel
+streamlit
+plotly
