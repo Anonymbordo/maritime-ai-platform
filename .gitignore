@@ -4,5 +4,13 @@ data/
 runs/
 outputs/
 *.pt
+*.pth
+*.onnx
+*.safetensors
+*.joblib
+*.engine
+*.ckpt
+*.gguf
+*.log
 bakim_tahmini/artifacts/
 teknik_asistan/index/

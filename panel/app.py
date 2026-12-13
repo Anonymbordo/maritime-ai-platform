@@ -19,13 +19,15 @@ tab_sar, tab_asistan, tab_bakim = st.tabs(["SAR Göz", "Teknik Asistan", "Bakım
 with tab_sar:
     st.subheader("Denizde insan tespiti")
     weights = st.text_input("Model ağırlıkları", str(ROOT / "runs/sar/weights/best.pt"))
+    if not Path(weights).is_file():
+        st.warning("Model ağırlığı bulunamadı. Önce `python -m sar_goz.train` ile eğit.")
     c1, c2, c3 = st.columns(3)
     use_sahi = c1.checkbox("SAHI (küçük nesne modu)", value=True)
     conf = c2.slider("Güven eşiği", 0.05, 0.9, 0.25, 0.05)
     max_frames = c3.number_input("Maks. kare (video)", 10, 5000, 300)
     up = st.file_uploader("Görüntü veya video", type=["jpg", "jpeg", "png", "mp4", "avi", "mov"])
     if up and st.button("Analiz et"):
-        if not Path(weights).exists():
+        if not Path(weights).is_file():
             st.error("Model ağırlığı bulunamadı. Önce `python -m sar_goz.train` ile eğit.")
         else:
             from sar_goz.infer import run
@@ -76,7 +78,7 @@ with tab_bakim:
 
     @st.cache_resource
     def _model_and_data(path: str):
-        df = load(path) if Path(path).exists() else synthetic()
+        df = load(path) if Path(path).is_file() else synthetic()
         m = DecayModel.load(model_path) if model_path.exists() else None
         if m is None:
             from bakim_tahmini.data import informative_features
@@ -84,7 +86,7 @@ with tab_bakim:
         return m, df
 
     m, df = _model_and_data(data_path)
-    if not Path(data_path).exists():
+    if not Path(data_path).is_file():
         st.warning("Gerçek veri bulunamadı — sentetik veriyle gösteriliyor.")
     seed = st.number_input("Tekne / senaryo no", 1, 100, 1)
     log, summary = analyze(m, voyage_log(df, seed=int(seed)))
@@ -104,7 +106,7 @@ with tab_bakim:
         fig.add_hline(y=THRESHOLDS[t]["uyari"], line_dash="dot", annotation_text="uyarı")
         fig.add_hline(y=THRESHOLDS[t]["kritik"], line_dash="dash", annotation_text="kritik")
         fig.update_layout(title=f"{label} yıpranma katsayısı", xaxis_title="Çalışma saati", height=320)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
     an = log[log["anomali"]]
     st.write(f"Anomali işaretlenen kayıt: **{len(an)}**")
     if len(an):
