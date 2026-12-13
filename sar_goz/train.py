@@ -41,11 +41,9 @@ def main():
     )
     metrics = model.val(data=args.data, imgsz=args.imgsz)
     print("mAP50:", metrics.box.map50, "mAP50-95:", metrics.box.map)
-    for i, name in model.names.items():
-        try:
-            print(f"  {name:28s} mAP50={metrics.box.ap50[i]:.3f}")
-        except IndexError:
-            pass
+    for row, class_id in enumerate(metrics.box.ap_class_index):
+        name = model.names[int(class_id)]
+        print(f"  {name:28s} mAP50={metrics.box.ap50[row]:.3f}")
 
 
 if __name__ == "__main__":
